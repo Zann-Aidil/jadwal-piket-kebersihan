@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Jadwal Piket Kebersihan Kampus API",
+    "description": "Koleksi pengujian REST API Node.js untuk daftar jadwal piket, penambahan petugas, checklist harian, dan penghapusan giliran.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:4000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Cek Status Penyimpanan dan Kamus Zona",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/status",
+          "host": ["{{base_url}}"],
+          "path": ["api", "status"]
+        }
+      }
+    },
+    {
+      "name": "Ambil Jadwal Piket (Filter Hari Senin)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/piket?hari=Senin",
+          "host": ["{{base_url}}"],
+          "path": ["api", "piket"],
+          "query": [
+            {
+              "key": "hari",
+              "value": "Senin"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tambah Jadwal Piket Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_petugas\": \"Dimas Prayoga\",\n  \"nim_atau_nip\": \"228160094\",\n  \"hari_piket\": \"Kamis\",\n  \"giliran_waktu\": \"Pagi (07.00-08.00)\",\n  \"kode_zona\": \"GD-FT-L3-KLS\",\n  \"catatan_pemeriksa\": \"Bersihkan papan tulis putih ruang 302\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/piket",
+          "host": ["{{base_url}}"],
+          "path": ["api", "piket"]
+        }
+      }
+    },
+    {
+      "name": "Perbarui Checklist Penyelesaian Harian",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"selesai_harian\": true,\n  \"catatan_pemeriksa\": \"Sudah diperiksa koordinator lantai pukul 17.35\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/piket/2/status",
+          "host": ["{{base_url}}"],
+          "path": ["api", "piket", "2", "status"]
+        }
+      }
+    },
+    {
+      "name": "Hapus Jadwal Piket",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/piket/5",
+          "host": ["{{base_url}}"],
+          "path": ["api", "piket", "5"]
+        }
+      }
+    }
+  ]
+}
