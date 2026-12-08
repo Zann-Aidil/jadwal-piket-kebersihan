@@ -1,0 +1,22 @@
+{
+  "name": "jadwal-piket-kebersihan",
+  "version": "1.0.0",
+  "description": "Aplikasi CRUD pembagian jadwal piket kebersihan gedung kampus dengan REST API Node.js dan MySQL.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "check": "node --check backend/server.js && node --check backend/store.js && node --check backend/polaZona.js && node --check frontend/app.js"
+  },
+  "keywords": [
+    "nodejs",
+    "mysql",
+    "jadwal-piket",
+    "crud",
+    "rest-api"
+  ],
+  "author": "Fauzan Aidil Luthfi",
+  "license": "MIT",
+  "optionalDependencies": {
+    "mysql2": "^3.11.3"
+  }
+}
