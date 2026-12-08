@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Piket Kebersihan Gedung Kampus</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="tautan-lompat" href="#konten-utama">Lewati ke papan jadwal piket</a>
+
+    <header class="kepala-papan">
+        <div class="wadah baris-kepala">
+            <div>
+                <h1>Papan Jadwal Piket Kebersihan Gedung Kampus</h1>
+                <p class="subjudul">Pembagian giliran sapu, sanitasi ruang kuliah, dan checklist penyelesaian harian</p>
+            </div>
+            <nav class="nav-papan" aria-label="Navigasi papan piket">
+                <ul>
+                    <li><a href="#daftar-piket">Checklist Giliran</a></li>
+                    <li><a href="#tambah-piket">Tambah Jadwal</a></li>
+                    <li><a href="#referensi-zona">Kamus Kode Zona</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="konten-utama" class="wadah ruang-utama">
+        <div id="pita-mode-simpan" class="pita-info" role="status" aria-live="polite">
+            Memeriksa koneksi layanan penyimpanan jadwal piket...
+        </div>
+
+        <section class="ringkasan-tiga" aria-label="Ringkasan penyelesaian piket">
+            <div class="kartu-angka">
+                <span class="label-angka">Total Giliran Ditampilkan</span>
+                <strong id="angka-total" class="nilai-angka">0 jadwal</strong>
+            </div>
+            <div class="kartu-angka">
+                <span class="label-angka">Sudah Dicek Selesai</span>
+                <strong id="angka-selesai" class="nilai-angka">0 jadwal</strong>
+            </div>
+            <div class="kartu-angka kartu-angka-aksen">
+                <span class="label-angka">Menunggu Penyelesaian</span>
+                <strong id="angka-belum" class="nilai-angka">0 jadwal</strong>
+            </div>
+        </section>
+
+        <div class="tata-dua-kolom">
+            <section id="tambah-piket" class="panel-papan" aria-labelledby="judul-form-piket">
+                <h2 id="judul-form-piket">Tambah Giliran Piket Baru</h2>
+                <p class="teks-bantu">Pilih kode zona gedung agar rincian ruang dan peralatan muncul otomatis di daftar.</p>
+
+                <div id="pesan-form" class="kotak-status" role="status" aria-live="polite" hidden></div>
+
+                <form id="form-tambah-piket" novalidate>
+                    <div class="kelompok-bidang">
+                        <label for="nama_petugas">Nama Mahasiswa / Petugas</label>
+                        <input
+                            type="text"
+                            id="nama_petugas"
+                            name="nama_petugas"
+                            placeholder="Masukkan nama lengkap petugas"
+                            required
+                        >
+                    </div>
+
+                    <div class="kelompok-bidang">
+                        <label for="nim_atau_nip">NIM atau Nomor Identitas</label>
+                        <input
+                            type="text"
+                            id="nim_atau_nip"
+                            name="nim_atau_nip"
+                            placeholder="Contoh: 228160085"
+                            required
+                        >
+                    </div>
+
+                    <div class="baris-dua-kolom">
+                        <div class="kelompok-bidang">
+                            <label for="hari_piket">Hari Piket</label>
+                            <select id="hari_piket" name="hari_piket" required>
+                                <option value="Senin">Senin</option>
+                                <option value="Selasa">Selasa</option>
+                                <option value="Rabu">Rabu</option>
+                                <option value="Kamis">Kamis</option>
+                                <option value="Jumat">Jumat</option>
+                                <option value="Sabtu">Sabtu</option>
+                            </select>
+                        </div>
+
+                        <div class="kelompok-bidang">
+                            <label for="giliran_waktu">Giliran Waktu</label>
+                            <select id="giliran_waktu" name="giliran_waktu" required>
+                                <option value="Pagi (07.00-08.00)">Pagi (07.00-08.00)</option>
+                                <option value="Siang (12.30-13.30)">Siang (12.30-13.30)</option>
+                                <option value="Sore (16.30-17.30)">Sore (16.30-17.30)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="kelompok-bidang">
+                        <label for="kode_zona">Kode Zona Gedung &amp; Area</label>
+                        <select id="kode_zona" name="kode_zona" required>
+                            <option value="GD-FT-L1-KLS">GD-FT-L1-KLS : Gedung Fakultas Teknik, Lantai 1 (Ruang Kelas)</option>
+                            <option value="GD-FT-L1-SNT">GD-FT-L1-SNT : Gedung Fakultas Teknik, Lantai 1 (Sanitasi)</option>
+                            <option value="GD-FT-L2-LAB">GD-FT-L2-LAB : Gedung Fakultas Teknik, Lantai 2 (Laboratorium)</option>
+                            <option value="GD-FT-L3-KLS">GD-FT-L3-KLS : Gedung Fakultas Teknik, Lantai 3 (Ruang Kelas)</option>
+                            <option value="GD-PR-L1-KRD">GD-PR-L1-KRD : Gedung Perpustakaan, Lantai 1 (Koridor Utama)</option>
+                            <option value="GD-PR-L2-KLS">GD-PR-L2-KLS : Gedung Perpustakaan, Lantai 2 (Ruang Baca)</option>
+                            <option value="GD-RK-L1-KRD">GD-RK-L1-KRD : Gedung Rektorat, Lantai 1 (Koridor Utama)</option>
+                            <option value="GD-RK-L2-SNT">GD-RK-L2-SNT : Gedung Rektorat, Lantai 2 (Sanitasi)</option>
+                        </select>
+                    </div>
+
+                    <div class="kelompok-bidang">
+                        <label for="catatan_pemeriksa">Catatan Tugas Khusus (Opsional)</label>
+                        <input
+                            type="text"
+                            id="catatan_pemeriksa"
+                            name="catatan_pemeriksa"
+                            maxlength="160"
+                            placeholder="Contoh: Rapikan kursi praktikum setelah kelas sore"
+                        >
+                    </div>
+
+                    <button type="submit" id="tombol-simpan-piket" class="tombol-utama">
+                        Simpan Jadwal Piket
+                    </button>
+                </form>
+            </section>
+
+            <section id="daftar-piket" class="panel-papan" aria-labelledby="judul-daftar-piket">
+                <div class="kepala-panel">
+                    <h2 id="judul-daftar-piket">Daftar Giliran dan Checklist Harian</h2>
+                    <button type="button" id="tombol-segarkan" class="tombol-sekunder">
+                        Muat Ulang Data
+                    </button>
+                </div>
+
+                <form id="form-saringan" class="baris-saringan">
+                    <div class="kelompok-bidang">
+                        <label for="filter_hari">Saring Hari</label>
+                        <select id="filter_hari" name="hari">
+                            <option value="">Semua Hari</option>
+                            <option value="Senin">Senin</option>
+                            <option value="Selasa">Selasa</option>
+                            <option value="Rabu">Rabu</option>
+                            <option value="Kamis">Kamis</option>
+                            <option value="Jumat">Jumat</option>
+                            <option value="Sabtu">Sabtu</option>
+                        </select>
+                    </div>
+
+                    <div class="kelompok-bidang">
+                        <label for="filter_giliran">Saring Giliran</label>
+                        <select id="filter_giliran" name="giliran">
+                            <option value="">Semua Waktu</option>
+                            <option value="Pagi (07.00-08.00)">Pagi (07.00-08.00)</option>
+                            <option value="Siang (12.30-13.30)">Siang (12.30-13.30)</option>
+                            <option value="Sore (16.30-17.30)">Sore (16.30-17.30)</option>
+                        </select>
+                    </div>
+
+                    <div class="kelompok-bidang">
+                        <label for="filter_status">Status Checklist</label>
+                        <select id="filter_status" name="status">
+                            <option value="">Semua Status</option>
+                            <option value="belum">Belum Dicek</option>
+                            <option value="selesai">Sudah Selesai</option>
+                        </select>
+                    </div>
+
+                    <div class="aksi-saringan">
+                        <button type="button" id="tombol-reset-saringan" class="tombol-sekunder">
+                            Reset Saringan
+                        </button>
+                    </div>
+                </form>
+
+                <div id="status-memuat" class="kotak-status status-aksen" role="status" aria-live="polite">
+                    <strong>Memuat jadwal piket kebersihan...</strong> Mengambil daftar giliran dari server lokal.
+                </div>
+
+                <div id="status-galat" class="kotak-status status-galat" role="alert" hidden>
+                    <p id="teks-galat" class="tebal-baris">Gagal mengambil data jadwal piket.</p>
+                    <button type="button" id="tombol-coba-lagi" class="tombol-sekunder" style="margin-top:0.6rem;">
+                        Coba Hubungi Server Lagi
+                    </button>
+                </div>
+
+                <div id="status-kosong" class="kotak-status status-aksen" role="status" hidden>
+                    <p class="tebal-baris">Tidak ada jadwal piket yang sesuai dengan saringan ini.</p>
+                    <p style="margin:0.25rem 0 0;">Tekan tombol Reset Saringan untuk kembali menampilkan semua giliran, atau tambahkan jadwal baru melalui formulir di samping.</p>
+                </div>
+
+                <div id="wadah-tabel-piket" class="bungkus-tabel" hidden>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Hari &amp; Giliran</th>
+                                <th scope="col">Petugas</th>
+                                <th scope="col">Zona &amp; Peralatan</th>
+                                <th scope="col">Checklist Harian</th>
+                                <th scope="col">Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="isi-tabel-piket"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <section id="referensi-zona" class="panel-papan" style="margin-top: 1.5rem;" aria-labelledby="judul-kamus-zona">
+            <h2 id="judul-kamus-zona">Kamus Penerjemahan Kode Zona Gedung</h2>
+            <div class="bungkus-tabel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Kode Database</th>
+                            <th scope="col">Gedung &amp; Lantai</th>
+                            <th scope="col">Jenis Area</th>
+                            <th scope="col">Standar Peralatan Piket</th>
+                        </tr>
+                    </thead>
+                    <tbody id="isi-tabel-zona">
+                        <tr>
+                            <td colspan="4">Memuat kamus zona dari server...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="kaki-papan">
+        <div class="wadah">
+            Koordinator Kebersihan Fasilitas Kampus. Pola kode zona memakai struktur GD diikuti singkatan gedung, lantai, dan jenis ruang.
+        </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
