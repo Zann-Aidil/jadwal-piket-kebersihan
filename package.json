@@ -15,7 +15,7 @@
     "rest-api"
   ],
   "author": "Fauzan Aidil Luthfi",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "optionalDependencies": {
     "mysql2": "^3.11.3"
   }
