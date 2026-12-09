@@ -37,4 +37,4 @@ Jika ingin menghubungkan ke database MySQL lokal:
 
 ## Lisensi
 
-Proyek ini menggunakan [Apache License 2.0](LICENSE).
+Proyek ini menggunakan [MIT License](LICENSE).
